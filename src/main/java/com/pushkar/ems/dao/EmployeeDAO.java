@@ -5,27 +5,27 @@ import com.pushkar.ems.util.DBConnection;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class EmployeeDAO {
-    
+
     public void addEmployee(Employee employee) throws SQLException {
         Connection con = DBConnection.getConnection();
-        String sql = "INSERT INTO employees (" + 
-        "first_name, " +
-        "last_name," +
-        "email, " +
-        "phone, " +
-        "date_of_birth, " +
-        "salary, " +
-        "hire_date, " +
-        "department_id, " +
-        "designation_id, " +
-        "gender, " +
-        "address, " +
-        "status " +
-        ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        
+        String sql = "INSERT INTO employees (" +
+                "first_name, " +
+                "last_name," +
+                "email, " +
+                "phone, " +
+                "date_of_birth, " +
+                "salary, " +
+                "hire_date, " +
+                "department_id, " +
+                "designation_id, " +
+                "gender, " +
+                "address, " +
+                "status " +
+                ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         PreparedStatement ps = con.prepareStatement(sql);
 
@@ -45,16 +45,33 @@ public class EmployeeDAO {
         int rowsAffected = ps.executeUpdate();
         // System.out.println(rowsAffected);
 
-        if(rowsAffected > 0){
+        if (rowsAffected > 0) {
             System.out.println("Employee added successfully");
-        }
-        else{
+        } else {
             System.out.println("Failed to add employee");
         }
 
         ps.close();
         con.close();
 
+    }
+
+    public Employee getEmployeeById(int employeeId) throws SQLException {
+
+        Connection con = DBConnection.getConnection();
+        String sql = "SELECT * FROM employees WHERE employee_id = ?";
+        PreparedStatement ps = con.prepareStatement(sql);
+        ps.setInt(1, employeeId);
+        ResultSet rs = ps.executeQuery();
+
+        if (rs.next()) {
+            Employee employee = new Employee();
+            employee.setEmployeeId(rs.getInt("employee_id"));
+            employee.setFirstName(rs.getString("first_name"));
+            employee.setLastName(rs.getString("last_name"));
+            return employee;
+        }
+        return null;
     }
 
 }

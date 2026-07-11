@@ -19,13 +19,17 @@ public class App {
                 2,
                 "Male",
                 "Delhi",
-                "Active"
-        );
+                "Active");
 
         EmployeeService employeeService = new EmployeeService();
         employeeService.addEmployee(employee);
 
-
+        Employee fetchedEmployee = employeeService.getEmployeeById(4);
+        if (fetchedEmployee != null) {
+            System.out.println(fetchedEmployee.getFirstName());
+        } else {
+            System.out.println("Employee not found.");
+        }
 
     }
 }
